@@ -1,29 +1,29 @@
-require('dotenv').config({path: __dirname + './env'});
+const dotenv = require('dotenv');
+dotenv.config();
 const Jwt = require("jsonwebtoken");
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-// testing the jwt secret 
-
-console.log( 'JWT_SECRET:', JWT_SECRET);
-
-function AuthMiddleware(req , res , next){
+// small helper middleware to verify a standard user token
+function AuthMiddleware(req, res, next) {
     try {
-        const Autheadders = req.headers.Authorization;
-        if(!Autheadders){
-            return res.status(400).json({ message : "token not found"})
+        const authHeader = req.headers.authorization;
+        if (!authHeader) {
+            return res.status(401).json({ message: "Token not provided" });
         }
-        const token = Autheadders.split(" ")[1];
-        const verify = Jwt.verify(token, JWT_SECRET);
-        req.userId = verify.id    ;
-        next();
-    }catch(e){
+        const token = authHeader.split(" ")[1];
+        if (!token) return res.status(401).json({ message: "Token malformed" });
+
+        const verified = Jwt.verify(token, JWT_SECRET);
+        req.userId = verified?.id || verified?.email || verified;
+        return next();
+    } catch (e) {
         console.error("JWT Error:", e.message);
-        res.status(401).json({ error: "Invalid or expired token" });
+        return res.status(401).json({ error: "Invalid or expired token" });
     }
 }
 
 module.exports = {
     AuthMiddleware,
-    JWT_SECRET
-}
+    JWT_SECRET,
+};

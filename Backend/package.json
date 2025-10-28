@@ -1,10 +1,22 @@
 {
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Backend API with user and admin authentication",
+  "main": "src/Index.js",
+  "scripts": {
+    "start": "node src/Index.js",
+    "dev": "nodemon src/Index.js"
+  },
   "dependencies": {
     "axios": "^1.12.2",
     "bcrypt": "^6.0.0",
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "nodeman": "^1.1.2",
     "nodemon": "^3.1.10",
     "zod": "^4.1.12"
   }
