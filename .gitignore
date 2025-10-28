@@ -40,7 +40,7 @@ coverage/
 .cache/
 
 # Backend specific
-Backend/.env
+Backend/src/.env
 Backend/node_modules/
 Backend/dist/
 
